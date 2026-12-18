@@ -1,0 +1,141 @@
+.top {
+  padding-top: 1.5rem;
+}
+
+.crumbs {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.crumbs a:hover {
+  color: var(--pink);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.media {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.note {
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  max-width: 44ch;
+}
+
+.quote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--pink);
+}
+.quote p {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  font-weight: 500;
+}
+
+/* ---------------- Previous / next ---------------- */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gutter);
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+.pagerLink {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+.pagerLink[data-dir="next"] {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.pagerLink > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.pagerThumb {
+  width: 72px;
+  height: 90px;
+  object-fit: cover;
+  flex: none;
+  transition: transform 0.4s var(--ease);
+}
+.pagerLink:hover .pagerThumb {
+  transform: scale(1.06);
+}
+.pagerTitle {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  line-height: 1.1;
+}
+.pagerLink:hover .pagerTitle {
+  color: var(--pink);
+}
+
+/* ---------------- Related ---------------- */
+.related {
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+.relatedTitle {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 2rem;
+}
+.relatedTitle em {
+  color: var(--pink);
+}
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .media {
+    position: static;
+  }
+  .relatedGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .pager {
+    grid-template-columns: 1fr;
+  }
+  .pagerLink[data-dir="next"] {
+    flex-direction: row;
+    text-align: left;
+  }
+  .relatedGrid {
+    grid-template-columns: 1fr;
+  }
+}

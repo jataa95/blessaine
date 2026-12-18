@@ -1,0 +1,171 @@
+.toolbar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  background: color-mix(in srgb, var(--wall) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.filters,
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip,
+.viewBtn {
+  border: 1px solid var(--rule);
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.chip sup {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  margin-left: 0.25rem;
+  color: var(--ink-3);
+}
+.chip:hover,
+.viewBtn:hover {
+  border-color: var(--ink);
+}
+.chip[aria-pressed="true"],
+.viewBtn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--wall);
+}
+.chip[aria-pressed="true"] sup {
+  color: var(--lime);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem) var(--gutter);
+  align-items: start;
+}
+
+/* ---------------- Index (list) view ---------------- */
+.listWrap {
+  position: relative;
+}
+.listHead,
+.row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) 4rem;
+  gap: 1rem;
+  align-items: baseline;
+}
+.listHead {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  padding-bottom: 0.75rem;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.row {
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+  transition: padding 0.3s var(--ease), color 0.2s;
+}
+.row:hover {
+  padding-left: 0.75rem;
+}
+.row:hover .rowTitle {
+  color: var(--pink);
+}
+.no {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+.rowTitle {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  transition: color 0.2s;
+}
+.rowTitle em {
+  font-style: italic;
+}
+.meta {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  width: 240px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.2s, transform 0.25s var(--ease);
+  box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.5);
+}
+.preview[data-visible] {
+  opacity: 1;
+  transform: none;
+}
+.preview img {
+  width: 100%;
+  height: auto;
+}
+
+.empty {
+  color: var(--ink-2);
+  padding-block: 3rem;
+}
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .listHead {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 2.5rem 1fr auto;
+  }
+  .row .meta {
+    display: none;
+  }
+  .row .year {
+    display: block;
+  }
+  .preview {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

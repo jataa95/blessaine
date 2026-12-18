@@ -1,0 +1,248 @@
+/* ------------------------------------------------------------------
+   Tokens
+   The palette is a gallery wall and ink, with the small neon squares
+   Blessaine scatters across his canvases used as the only accents.
+------------------------------------------------------------------- */
+:root {
+  --wall: #efece6;
+  --wall-2: #e5e1d8;
+  --ink: #121110;
+  --ink-2: #55504a;
+  --ink-3: #8a847b;
+  --rule: rgb(18 17 16 / 0.14);
+
+  --pink: #ff3b7a;
+  --lime: #c6f23a;
+  --cobalt: #2b4fd8;
+  --orange: #ff6a1f;
+
+  --serif: var(--font-serif), "Times New Roman", serif;
+  --sans: var(--font-sans), system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, monospace;
+
+  --gutter: clamp(1rem, 2.2vw, 2rem);
+  --page: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 1560px;
+  --header-h: 64px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 300;
+  font-family: var(--serif);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+p {
+  margin: 0;
+}
+
+em,
+.italic {
+  font-style: italic;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
+   Shared utilities
+------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--page);
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+/* The neon square: Blessaine's signature mark, reused as a bullet. */
+.mark {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--pink);
+  vertical-align: 0.05em;
+  margin-right: 0.6em;
+  flex: none;
+}
+.mark--lime { background: var(--lime); }
+.mark--cobalt { background: var(--cobalt); }
+.mark--orange { background: var(--orange); }
+
+.link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.4s var(--ease);
+}
+.link:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3rem;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--wall);
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.btn:hover {
+  background: var(--pink);
+  color: var(--ink);
+  border-color: var(--pink);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn--light {
+  background: var(--wall);
+  color: var(--ink);
+  border-color: var(--wall);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--wall);
+  padding: 0.6rem 1rem;
+}
+.skip:focus {
+  top: 1rem;
+}
+
+/* Scroll-driven reveal, progressive: browsers without support show content as-is. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   View transitions: artwork morphs from grid to its own page.
+------------------------------------------------------------------- */
+::view-transition-group(.morph) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  35% {
+    filter: blur(4px);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

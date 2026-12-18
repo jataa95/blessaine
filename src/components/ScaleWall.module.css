@@ -1,0 +1,77 @@
+/* 1 unit = 1 cm, scaled so the whole row fits the container width. */
+.wall {
+  --unit: calc((min(100vw, var(--max)) - 2 * var(--page)) / var(--total));
+  container-type: inline-size;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--unit) * 40);
+  padding-top: 2rem;
+}
+
+.piece {
+  position: relative;
+  flex: none;
+  width: calc(var(--unit) * var(--w));
+  height: calc(var(--unit) * var(--h));
+  /* Hang works on a common centre line, as in a gallery. */
+  margin-bottom: calc(var(--unit) * (150 - var(--h) / 2));
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 18px 30px -18px rgb(0 0 0 / 0.35);
+}
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cap {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.dim {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.figure {
+  position: relative;
+  flex: none;
+  width: calc(var(--unit) * 45);
+  height: calc(var(--unit) * var(--h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.figure svg {
+  height: 100%;
+  width: auto;
+  fill: var(--ink-3);
+  opacity: 0.45;
+}
+.figure .dim {
+  position: absolute;
+  top: 100%;
+  padding-top: 0.6rem;
+}
+
+.floor {
+  height: 1px;
+  background: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .cap span:first-child {
+    display: none;
+  }
+}
