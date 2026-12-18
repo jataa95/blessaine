@@ -1,5 +1,5 @@
 .label {
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
   padding-top: 1.25rem;
 }
 
@@ -11,7 +11,7 @@
   margin-bottom: 1rem;
 }
 .artist span {
-  color: var(--ink-3);
+  color: var(--fg-3);
 }
 
 .title {
@@ -26,7 +26,7 @@
   font-style: italic;
 }
 .year {
-  color: var(--ink-2);
+  color: var(--fg-2);
 }
 
 .facts {
@@ -46,7 +46,7 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-3);
+  color: var(--fg-3);
   padding-top: 0.15rem;
 }
 .facts dd {

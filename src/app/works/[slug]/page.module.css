@@ -28,10 +28,21 @@
   flex-direction: column;
   gap: 2rem;
 }
+/* Label, note, quote and actions arrive one after another. */
+.info > * {
+  animation: fade-up 1s var(--ease-out) both;
+}
+.info > :nth-child(1) { animation-delay: 0.25s; }
+.info > :nth-child(2) { animation-delay: 0.4s; }
+.info > :nth-child(3) { animation-delay: 0.55s; }
+.info > :nth-child(4) { animation-delay: 0.7s; }
+.crumbs {
+  animation: fade-up 0.8s var(--ease-out) 0.1s both;
+}
 
 .note {
   font-size: 1.05rem;
-  color: var(--ink-2);
+  color: var(--fg-2);
   max-width: 44ch;
 }
 
@@ -69,7 +80,7 @@
   align-items: center;
   gap: 1.25rem;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--line);
 }
 .pagerLink[data-dir="next"] {
   flex-direction: row-reverse;
@@ -137,5 +148,13 @@
   }
   .relatedGrid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Keyframes are scoped per CSS module, so each module defines the ones it uses. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 24px;
   }
 }

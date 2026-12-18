@@ -8,14 +8,25 @@ import { formatDimensions } from "@/content/works";
 import styles from "./WallLabel.module.css";
 
 /** A museum-style wall label: artist, title, date, medium, size, credit. */
-export function WallLabel({ work, as: Heading = "h1", compact = false }: { work: Work; as?: "h1" | "h2" | "p"; compact?: boolean }) {
+export function WallLabel({
+  work,
+  as: Heading = "h1",
+  compact = false,
+}: {
+  work: Work;
+  as?: "h1" | "h2" | "p";
+  compact?: boolean;
+}) {
   const dims = formatDimensions(work);
   const shownIn = exhibitions.filter((e) => work.exhibitions?.includes(e.slug));
 
   return (
     <div className={`${styles.label} ${compact ? styles.compact : ""}`}>
       <p className={styles.artist}>
-        {artist.name} <span>· {artist.city}, {artist.country}</span>
+        {artist.name}{" "}
+        <span>
+          · {artist.city}, {artist.country}
+        </span>
       </p>
       <Heading className={styles.title}>
         {work.workingTitle ? (

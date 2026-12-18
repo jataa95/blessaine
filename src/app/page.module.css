@@ -1,10 +1,41 @@
+/* Elements that fade up once on page load, after the given --delay. */
+.load {
+  animation: fade-up 1.1s var(--ease-out) var(--delay, 0s) both;
+}
+
 /* ---------------- Hero ---------------- */
 .hero {
+  position: relative;
   padding-top: clamp(2rem, 5vw, 4rem);
   overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 80% 30%, rgb(255 59 122 / 0.07), transparent 70%),
+    radial-gradient(50% 60% at 10% 90%, rgb(198 242 58 / 0.045), transparent 70%);
+}
+
+.squares {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.squareSlot {
+  position: absolute;
+}
+.square {
+  display: block;
+  animation:
+    pop 0.8s var(--ease-out) var(--delay) both,
+    drift var(--dur) ease-in-out var(--delay) infinite,
+    blink calc(var(--dur) / 3) ease-in-out infinite;
+}
+@keyframes pop {
+  from {
+    scale: 0;
+  }
 }
 
 .heroGrid {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
   gap: clamp(2rem, 5vw, 5rem);
@@ -31,7 +62,7 @@
 .heroIntro {
   max-width: 36ch;
   font-size: clamp(1.05rem, 1.3vw, 1.2rem);
-  color: var(--ink-2);
+  color: var(--fg-2);
 }
 
 .heroActions {
@@ -47,11 +78,18 @@
 }
 .heroImage {
   display: block;
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.8);
+  animation: wipe-up 1.6s var(--ease-in-out) 0.25s both;
 }
 .heroImage img {
   width: 100%;
   height: auto;
+  animation: settle 2.4s var(--ease-out) 0.25s both;
+  transition: scale 1.2s var(--ease-out);
+}
+.heroImage:hover img {
+  scale: 1.03;
 }
 .heroLabel {
   display: flex;
@@ -62,31 +100,61 @@
   font-size: 0.95rem;
 }
 
-/* Oversized name that bleeds off the bottom of the hero. */
+/* Oversized name; letters rise in on load, then the block lags behind the scroll. */
+.nameplateWrap {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
 .nameplate {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2vw;
   padding-inline: var(--page);
-  margin-top: clamp(2rem, 5vw, 4rem);
   font-family: var(--serif);
   font-weight: 300;
   font-size: clamp(4.5rem, 20vw, 22rem);
   letter-spacing: -0.055em;
   line-height: 0.78;
   white-space: nowrap;
-  border-bottom: 1px solid var(--ink);
   user-select: none;
+}
+.nameWord {
+  display: flex;
+  align-items: center;
+}
+.nameWord:last-child {
+  margin-left: auto;
+}
+.letter {
+  display: inline-block;
+  overflow: hidden;
+  /* Room for ascenders/descenders, which overflow the tight line-height. */
+  padding: 0.2em 0.03em 0.14em;
+  margin: 0 -0.03em -0.14em;
+}
+.letter > span {
+  display: inline-block;
+  animation: rise 1.3s var(--ease-out) both;
+  animation-delay: calc(0.45s + var(--i) * 55ms);
 }
 .nameMarks {
   display: flex;
   gap: 0.6vw;
+  margin-inline: 2vw;
   font-size: 0.16em;
   transform: translateY(-0.4em);
 }
 .nameMarks i {
   margin: 0;
+  animation:
+    pop 0.6s var(--ease-out) 1.2s both,
+    blink 2.6s ease-in-out 2s infinite;
+}
+.nameMarks i:nth-child(2) {
+  animation-delay: 1.3s, 2.4s;
+}
+.nameMarks i:nth-child(3) {
+  animation-delay: 1.4s, 2.8s;
 }
 
 /* ---------------- Sections ---------------- */
@@ -118,28 +186,46 @@
 
 /* ---------------- Statement ---------------- */
 .statement {
+  position: relative;
+  overflow: hidden;
   margin-top: clamp(5rem, 11vw, 10rem);
-  padding-block: clamp(4rem, 10vw, 9rem);
-  background: var(--ink);
-  color: var(--wall);
+  padding-block: clamp(5rem, 12vw, 11rem);
+  background: var(--forest);
 }
-.statement blockquote {
-  margin: 0;
+.glowGreen,
+.glowPink {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orbit 22s ease-in-out infinite alternate;
 }
-.statement p {
+.glowGreen {
+  right: -30vmax;
+  top: -30vmax;
+  background: radial-gradient(circle, rgb(198 242 58 / 0.12), transparent 60%);
+}
+@keyframes orbit {
+  to {
+    transform: translate(-18vmax, 14vmax) scale(1.15);
+  }
+}
+.statementLabel {
+  margin-bottom: 2rem;
+}
+.statementText {
+  position: relative;
   max-width: 19ch;
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(2.2rem, 5.4vw, 5.4rem);
+  font-size: clamp(2.4rem, 6vw, 6rem);
   line-height: 1;
   letter-spacing: -0.03em;
 }
-.statement em {
-  color: var(--lime);
-}
-.statement footer {
-  color: var(--ink-3);
-  margin-top: 2rem;
+.statementBy {
+  margin-top: 2.5rem;
 }
 
 /* ---------------- Studio ---------------- */
@@ -153,7 +239,7 @@
 .studioImg {
   margin: 0;
   overflow: hidden;
-  background: var(--wall-2);
+  background: var(--bg-2);
 }
 .studioVideo {
   grid-row: span 2;
@@ -177,24 +263,33 @@
 }
 .exhibImg {
   margin: 0;
+  overflow: hidden;
 }
 .exhibImg img {
   width: 100%;
   height: auto;
 }
+.exhibImg > div {
+  scale: 1.12;
+}
 
 /* ---------------- Commission ---------------- */
 .commission {
-  margin-bottom: calc(-1 * clamp(4rem, 10vw, 9rem));
+  position: relative;
+  overflow: hidden;
   margin-top: clamp(5rem, 11vw, 10rem);
-  background: var(--ink);
-  color: var(--wall);
-  padding-block: clamp(4rem, 9vw, 8rem);
+  margin-bottom: calc(-1 * clamp(4rem, 10vw, 9rem));
+  background: var(--plum);
+  padding-block: clamp(5rem, 10vw, 9rem);
 }
-.commission :global(.label) {
-  color: var(--ink-3);
+.glowPink {
+  left: -25vmax;
+  bottom: -40vmax;
+  background: radial-gradient(circle, rgb(255 59 122 / 0.22), transparent 60%);
+  animation-duration: 18s;
 }
 .commissionGrid {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 2.5rem var(--gutter);
@@ -220,13 +315,13 @@
   display: grid;
   grid-template-columns: 2.5rem 1fr;
   padding-block: 1rem;
-  border-top: 1px solid rgb(255 255 255 / 0.16);
-  color: #d8d3ca;
+  border-top: 1px solid var(--rule);
+  color: var(--fg-2);
 }
 .steps span {
   font-family: var(--mono);
   font-size: 0.72rem;
-  color: var(--ink-3);
+  color: var(--pink);
   padding-top: 0.2rem;
 }
 .commissionActions {
@@ -256,9 +351,6 @@
   }
   .studio {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(3, clamp(180px, 44vw, 320px));
-  }
-  .studio {
     grid-template-rows: auto;
   }
   .studioVideo {
@@ -274,5 +366,50 @@
   }
   .studioImg:nth-child(4) {
     display: none;
+  }
+}
+
+/* Keyframes are scoped per CSS module, so each module defines the ones it uses. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes settle {
+  from {
+    scale: 1.25;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 110%;
+    rotate: 5deg;
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(10px, -14px) rotate(8deg);
+  }
+  66% {
+    transform: translate(-8px, 6px) rotate(-6deg);
+  }
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
   }
 }

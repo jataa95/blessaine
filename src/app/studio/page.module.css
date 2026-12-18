@@ -7,7 +7,7 @@
 }
 .video {
   margin: 0;
-  background: var(--wall-2);
+  background: var(--bg-2);
 }
 .video video {
   width: 100%;
@@ -58,6 +58,7 @@
 }
 .detail img {
   width: 100%;
+  height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   transition: transform 0.8s var(--ease);

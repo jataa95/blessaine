@@ -80,9 +80,15 @@ export function WorksBrowser({ works, series }: Props) {
       </div>
 
       {view === "grid" ? (
-        <div className={styles.grid}>
+        <div className={styles.grid} key={active}>
           {shown.map((w, i) => (
-            <WorkCard key={w.slug} work={w} index={works.indexOf(w)} preload={i < 3} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
+            <WorkCard
+              key={w.slug}
+              work={w}
+              index={works.indexOf(w)}
+              preload={i < 3}
+              sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            />
           ))}
         </div>
       ) : (
@@ -102,12 +108,13 @@ export function WorksBrowser({ works, series }: Props) {
             <span>Size</span>
             <span>Year</span>
           </div>
-          <ol className={styles.list}>
+          <ol className={styles.list} key={active}>
             {shown.map((w) => (
-              <li key={w.slug}>
+              <li key={w.slug} className="reveal">
                 <Link
                   href={`/works/${w.slug}`}
                   className={styles.row}
+                  data-cursor="View"
                   onMouseEnter={() => setHovered(w)}
                   onFocus={() => setHovered(null)}
                 >

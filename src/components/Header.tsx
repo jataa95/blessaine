@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { artist } from "@/content/artist";
 
@@ -26,8 +26,31 @@ export function Header() {
     setOpen(false);
   }
 
+  // Slide away while scrolling down, come back on the way up.
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        if (Math.abs(y - last) > 6) {
+          setHidden(y > last && y > 240);
+          last = y;
+        }
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <header className={styles.header} data-open={open || undefined}>
+    <header className={styles.header} data-open={open || undefined} data-hidden={(hidden && !open) || undefined}>
       <div className={styles.inner}>
         <Link href="/" className={styles.brand} aria-label={`${artist.alias}, home`}>
           <span className={styles.brandName}>{artist.name}</span>
@@ -45,7 +68,9 @@ export function Header() {
                 aria-current={active ? "page" : undefined}
               >
                 <span className={styles.navNum}>0{i + 1}</span>
-                {item.label}
+                <span className={styles.roll} data-text={item.label}>
+                  <span>{item.label}</span>
+                </span>
               </Link>
             );
           })}

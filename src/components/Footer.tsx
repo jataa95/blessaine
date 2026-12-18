@@ -14,7 +14,7 @@ export function Footer() {
             <span className="mark" />
             Commissions, acquisitions &amp; exhibitions
           </p>
-          <a href={`mailto:${artist.email}`} className={styles.email}>
+          <a href={`mailto:${artist.email}`} className={`${styles.email} reveal`} data-cursor="Write">
             {artist.email}
           </a>
         </div>
@@ -31,10 +31,18 @@ export function Footer() {
           <nav aria-label="Footer">
             <p className="label">Site</p>
             <ul>
-              <li><Link href="/works">Works</Link></li>
-              <li><Link href="/studio">Studio</Link></li>
-              <li><Link href="/about">About</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
+              <li>
+                <Link href="/works">Works</Link>
+              </li>
+              <li>
+                <Link href="/studio">Studio</Link>
+              </li>
+              <li>
+                <Link href="/about">About</Link>
+              </li>
+              <li>
+                <Link href="/contact">Contact</Link>
+              </li>
             </ul>
           </nav>
           <div>
@@ -54,7 +62,9 @@ export function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <p>© {new Date().getFullYear()} {artist.name}. All artworks and images © the artist.</p>
+          <p>
+            © {new Date().getFullYear()} {artist.name}. All artworks and images © the artist.
+          </p>
           <p className={styles.squares} aria-hidden="true">
             <span className="mark" />
             <span className="mark mark--lime" />

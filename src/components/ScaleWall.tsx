@@ -23,7 +23,8 @@ export function ScaleWall({ works }: { works: Work[] }) {
           <Link
             key={w.slug}
             href={`/works/${w.slug}`}
-            className={styles.piece}
+            className={`${styles.piece} reveal`}
+            data-cursor="View"
             style={{ ["--w" as string]: w.dimensions.w, ["--h" as string]: w.dimensions.h }}
           >
             <Image src={w.image} alt={w.alt} sizes="25vw" placeholder="blur" className={styles.img} />
@@ -35,7 +36,7 @@ export function ScaleWall({ works }: { works: Work[] }) {
             </span>
           </Link>
         ))}
-        <div className={styles.figure} style={{ ["--h" as string]: FIGURE_CM }} aria-hidden="true">
+        <div className={`${styles.figure} reveal`} style={{ ["--h" as string]: FIGURE_CM }} aria-hidden="true">
           <svg viewBox="0 0 40 170" preserveAspectRatio="xMidYMax meet">
             <circle cx="20" cy="11" r="9.5" />
             <rect x="8" y="24" width="24" height="66" rx="8" />
@@ -47,7 +48,7 @@ export function ScaleWall({ works }: { works: Work[] }) {
           <span className={styles.dim}>170 cm</span>
         </div>
       </div>
-      <div className={styles.floor} />
+      <div className={`${styles.floor} reveal-line`} />
     </div>
   );
 }

@@ -69,7 +69,9 @@ export function EnquiryForm() {
           Write the email <span aria-hidden="true">→</span>
         </button>
         <p className={styles.hint} aria-live="polite">
-          {sent ? "Your mail app should open with the message ready to send." : "Opens your mail app with everything filled in."}
+          {sent
+            ? "Your mail app should open with the message ready to send."
+            : "Opens your mail app with everything filled in."}
         </p>
       </div>
     </form>

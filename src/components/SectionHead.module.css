@@ -4,7 +4,9 @@
   gap: var(--gutter);
   align-items: end;
   padding-top: 1rem;
-  border-top: 1px solid var(--ink);
+  background-image: linear-gradient(var(--line), var(--line));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
   margin-bottom: clamp(2rem, 5vw, 4rem);
 }
 
@@ -12,7 +14,7 @@
   align-self: start;
   font-family: var(--mono);
   font-size: 0.72rem;
-  color: var(--ink-3);
+  color: var(--fg-3);
 }
 
 .title {
@@ -37,7 +39,7 @@
   padding-bottom: 0.5rem;
 }
 .text {
-  color: var(--ink-2);
+  color: var(--fg-2);
   max-width: 42ch;
 }
 .aside {

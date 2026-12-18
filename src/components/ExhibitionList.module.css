@@ -6,12 +6,27 @@
 }
 
 .row {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 3rem 1fr auto;
   gap: 1rem;
   padding-block: 1.5rem;
   border-top: 1px solid var(--rule);
   transition: background 0.3s;
+}
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * var(--gutter) / 2);
+  z-index: -1;
+  background: var(--bg-2);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.5s var(--ease-out);
+}
+.row:hover::before {
+  transform: none;
 }
 .row:hover .title em {
   color: var(--pink);
@@ -20,7 +35,7 @@
 .num {
   font-family: var(--mono);
   font-size: 0.72rem;
-  color: var(--ink-3);
+  color: var(--fg-3);
   padding-top: 0.6rem;
 }
 
@@ -37,7 +52,7 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  color: var(--ink-2);
+  color: var(--fg-2);
   font-size: 0.92rem;
 }
 
@@ -46,7 +61,7 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-2);
+  color: var(--fg-2);
   padding-top: 0.6rem;
   white-space: nowrap;
 }

@@ -23,8 +23,9 @@
   gap: 0.5rem;
   padding: 0.45rem 0.8rem;
   border-radius: 999px;
-  background: rgb(18 17 16 / 0.75);
-  color: var(--wall);
+  background: rgb(12 11 10 / 0.75);
+  color: var(--fg);
+  backdrop-filter: blur(6px);
   font-size: 0.78rem;
   opacity: 0;
   transform: translateY(6px);
@@ -44,8 +45,8 @@
   margin: 0;
   padding: 3.5rem 1rem 1rem;
   border: 0;
-  background: #0d0c0b;
-  color: var(--wall);
+  background: #070606;
+  color: var(--fg);
 }
 .dialog[open] {
   display: flex;
@@ -54,7 +55,16 @@
   animation: fade 0.25s ease;
 }
 .dialog::backdrop {
-  background: #0d0c0b;
+  background: #070606;
+}
+.dialog[open] .full {
+  animation: zoom-in 0.6s var(--ease-out);
+}
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
 }
 .full {
   max-width: 100%;
@@ -73,7 +83,7 @@
   border: 1px solid rgb(255 255 255 / 0.3);
   border-radius: 999px;
   padding: 0.35rem 0.9rem;
-  color: var(--wall);
+  color: var(--fg);
   cursor: pointer;
   font-size: 0.85rem;
 }

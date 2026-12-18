@@ -13,11 +13,11 @@ interface Props {
 
 export function SectionHead({ index, title, children, aside, id, as: Heading = "h2" }: Props) {
   return (
-    <header className={styles.head} id={id}>
-      {index && <span className={styles.index}>{index}</span>}
+    <header className={`${styles.head} reveal-line`} id={id}>
+      {index && <span className={`${styles.index} reveal`}>{index}</span>}
       <Heading className={styles.title}>{title}</Heading>
       {(children || aside) && (
-        <div className={styles.side}>
+        <div className={`${styles.side} reveal`}>
           {children && <p className={styles.text}>{children}</p>}
           {aside && <div className={styles.aside}>{aside}</div>}
         </div>

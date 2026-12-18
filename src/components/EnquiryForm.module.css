@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 1.75rem;
   padding: clamp(1.5rem, 3vw, 2.5rem);
-  background: var(--wall-2);
+  background: var(--bg-2);
 }
 
 .topics {
@@ -34,12 +34,12 @@
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .topic span:hover {
-  border-color: var(--ink);
+  border-color: var(--fg);
 }
 .topic input:checked + span {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--wall);
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
 }
 .topic input:focus-visible + span {
   outline: 2px solid var(--cobalt);
@@ -55,7 +55,7 @@
 .field textarea {
   width: 100%;
   border: 0;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
   background: transparent;
   padding: 0.6rem 0;
   font-size: 1.15rem;
@@ -69,7 +69,7 @@
   box-shadow: 0 1px 0 var(--pink);
 }
 .field textarea::placeholder {
-  color: var(--ink-3);
+  color: var(--fg-3);
 }
 
 .submit {
@@ -80,5 +80,5 @@
 }
 .hint {
   font-size: 0.85rem;
-  color: var(--ink-2);
+  color: var(--fg-2);
 }

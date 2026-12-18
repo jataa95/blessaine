@@ -27,7 +27,9 @@ export function ExhibitionList() {
                   </li>
                 ) : null;
               })}
-              {e.otherWorks?.map((t) => <li key={t}>{t}</li>)}
+              {e.otherWorks?.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
             </ul>
           </div>
           <span className={styles.when}>{e.when}</span>

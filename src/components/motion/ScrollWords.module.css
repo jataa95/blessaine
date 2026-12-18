@@ -1,0 +1,16 @@
+.words span {
+  color: var(--fg);
+  opacity: 0.16;
+  transition:
+    opacity 0.5s var(--ease-out),
+    color 0.5s;
+}
+.words span[data-lit] {
+  opacity: 1;
+}
+.words .accent {
+  font-style: italic;
+}
+.words .accent[data-lit] {
+  color: var(--lime);
+}

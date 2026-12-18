@@ -18,7 +18,7 @@
   height: calc(var(--unit) * var(--h));
   /* Hang works on a common centre line, as in a gallery. */
   margin-bottom: calc(var(--unit) * (150 - var(--h) / 2));
-  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 18px 30px -18px rgb(0 0 0 / 0.35);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 24px 40px -18px rgb(0 0 0 / 0.85);
 }
 .img {
   width: 100%;
@@ -41,7 +41,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-3);
+  color: var(--fg-3);
 }
 
 .figure {
@@ -56,7 +56,7 @@
 .figure svg {
   height: 100%;
   width: auto;
-  fill: var(--ink-3);
+  fill: var(--fg-3);
   opacity: 0.45;
 }
 .figure .dim {
@@ -67,7 +67,9 @@
 
 .floor {
   height: 1px;
-  background: var(--ink);
+  background-image: linear-gradient(var(--line), var(--line));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
 }
 
 @media (max-width: 700px) {

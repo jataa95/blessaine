@@ -17,7 +17,7 @@ export function ArtworkViewer({ image, alt, name }: Props) {
 
   return (
     <>
-      <button type="button" className={styles.trigger} onClick={() => dialog.current?.showModal()}>
+      <button type="button" className={styles.trigger} data-cursor="Zoom" onClick={() => dialog.current?.showModal()}>
         <ViewTransition name={name} share="morph" default="none">
           <Image
             src={image}
